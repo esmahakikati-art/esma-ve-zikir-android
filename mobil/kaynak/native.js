@@ -156,6 +156,7 @@
         if (typeof closeSheet === 'function') closeSheet(); return true;
       }
       if (isOn('#done')) return press('#d-next');                     // tur bitti ekranı: "Devam"
+      if (isOn('#agac')) return press('#agac-close');                // zeytin ağacı görünümü
       if (isOn('#onb')) {                                             // ilk tanıtım: bir önceki adım
         const steps = Array.prototype.slice.call(document.querySelectorAll('#onb .ob'));
         const k = steps.findIndex(function (e) { return e.classList.contains('on'); });
