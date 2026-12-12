@@ -146,7 +146,12 @@ const PRESETS=[
  {id:'tekbir',t:{tr:'Allâhu Ekber',en:'Allahu Akbar',ar:'اَللّٰهُ أَكْبَرُ'},a:'اَللّٰهُ أَكْبَرُ',q:[{s:'tekbir',c:33}]},
  {id:'tevhid',t:{tr:'Lâ ilâhe illallah',en:'La ilaha illallah',ar:'لَا إِلٰهَ إِلَّا اللّٰهُ'},a:'لَا إِلٰهَ إِلَّا اللّٰهُ',q:[{s:'tevhid',c:100}]},
  {id:'istigfar',t:{tr:'Estağfirullah',en:'Astaghfirullah',ar:'أَسْتَغْفِرُ اللّٰهَ'},a:'أَسْتَغْفِرُ اللّٰهَ',q:[{s:'istigfar',c:100}]},
- {id:'salavat',t:{tr:'Salavât',en:'Salawat',ar:'الصلاة على النبي'},a:'اَللّٰهُمَّ صَلِّ عَلٰى مُحَمَّدٍ',q:[{s:'salavat',c:100}]}];
+ {id:'salavat',t:{tr:'Salavât',en:'Salawat',ar:'الصلاة على النبي'},a:'اَللّٰهُمَّ صَلِّ عَلٰى مُحَمَّدٍ',q:[{s:'salavat',c:100}]},
+ {id:'lahavle',t:{tr:'Lâ havle',en:'La hawla',ar:'لا حول ولا قوة'},a:'لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللّٰهِ',q:[{s:'lahavle',c:100}]},
+ {id:'bihamdihi',t:{tr:'Sübhânallahi ve bihamdihî',en:'SubhanAllahi wa bihamdihi',ar:'سبحان الله وبحمده'},a:'سُبْحَانَ اللّٰهِ وَبِحَمْدِهِ',q:[{s:'bihamdihi',c:100}]},
+ {id:'hasbunallah',t:{tr:'Hasbünallah',en:'Hasbunallah',ar:'حسبنا الله'},a:'حَسْبُنَا اللّٰهُ وَنِعْمَ الْوَكِيلُ',q:[{s:'hasbunallah',c:33}]},
+ {id:'yunus',t:{tr:'Yûnus duası',en:'Prayer of Yunus',ar:'دعاء يونس'},a:'لَا إِلٰهَ إِلَّا أَنْتَ سُبْحَانَكَ إِنِّي كُنْتُ مِنَ الظَّالِمِينَ',q:[{s:'yunus',c:100}]},
+ {id:'yanur',t:{tr:'Yâ Nûr',en:'Ya Nur',ar:'يا نور'},a:'يَا نُورُ',q:[{s:'yanur',c:33}]}];
 const PS=id=>PRESETS.find(p=>p.id===id);
 /* Kuyruk öğesi: {i} = esma, {p,j} = program adımı, {s} = hazır zikir, hiçbiri = serbest. Etiketler dile göre her seferinde üretilir. */
 function label(q){if(q.i!=null)return yaName(q.i);if(q.p){const p=PROGS.find(x=>x.id===q.p);return p?p[LANG].s[q.j]:''}if(q.s){const p=PS(q.s);return p?p.t[LANG]:''}return q.t&&!q.legacy?q.t:t('free')}
@@ -171,7 +176,7 @@ function renderCounter(){
   $$('#presets .preset').forEach(b=>b.onclick=async()=>{const p=PS(b.dataset.p);
     if(Z.count>0&&Z.count<cur().c&&!await ask({title:t('switchQ'),msg:t('switchM',{a:num(Z.count),b:num(cur().c)}),ok:t('go')}))return;
     startZikir(p.q.map(x=>({...x})),null,p.id)});
-  if(window.tsRender)tsRender();if(window.bzBar)bzBar();
+  if(window.tsRender)tsRender();if(window.bzBar)bzBar();if(window.agacRender)agacRender();
 }
 function totalAll(){return Object.values(LS.get('stats',{})).reduce((a,b)=>a+b,0)}
 function startZikir(queue,prog,preset=null){Z={queue,pos:0,count:0,prog,preset};saveZ();show('zikir')}
