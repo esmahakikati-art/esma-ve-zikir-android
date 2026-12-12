@@ -5,6 +5,7 @@
   "scripts": {
     "build": "python3 scripts/hazirla.py",
     "sync": "python3 scripts/hazirla.py && npx cap sync",
+    "sync:android": "python3 scripts/hazirla.py && npx cap sync android",
     "android": "npx cap open android",
     "ios": "npx cap open ios"
   },

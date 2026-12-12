@@ -142,6 +142,44 @@
     P.App.getLaunchUrl().then(function (r) { if (r && r.url) setTimeout(function () { openUrl(r.url); }, 600); }).catch(function () {});
   }
 
+  /* Android geri tuşu / geri hareketi: önce en üstteki açık pencereyi kapatır, alt sayfadan bir üst
+     sayfaya döner, başka sekmedeyken ana sayfaya ("Bugün") gelir. Uygulamadan yalnızca ana sayfada çıkılır.
+     (Capacitor'da bu dinleyici kurulunca varsayılan "uygulamayı kapat" davranışı devre dışı kalır.) */
+  if (P.App && Cap.getPlatform && Cap.getPlatform() === 'android') {
+    const q = function (s) { return document.querySelector(s); };
+    const isOn = function (s) { const e = q(s); return !!(e && e.classList.contains('on')); };
+    const visible = function (s) { const e = q(s); return !!(e && e.offsetParent !== null); };
+    const press = function (s) { const e = q(s); if (e) e.click(); return !!e; };
+    const goBack = function () {
+      if (isOn('#dlg')) return press('#dlg-no');                       // soru penceresi: "Vazgeç"
+      if (document.querySelector('.sheet.on')) {                      // alttan açılan pencereler
+        if (typeof closeSheet === 'function') closeSheet(); return true;
+      }
+      if (isOn('#done')) return press('#d-next');                     // tur bitti ekranı: "Devam"
+      if (isOn('#onb')) {                                             // ilk tanıtım: bir önceki adım
+        const steps = Array.prototype.slice.call(document.querySelectorAll('#onb .ob'));
+        const k = steps.findIndex(function (e) { return e.classList.contains('on'); });
+        if (k > 0) return press('#ob-back');
+        return false;                                                 // ilk adımda: uygulamadan çık
+      }
+      if (isOn('#bz')) {                                              // Birlikte Zikir
+        if (visible('#bz-new')) return press('#bz-n-back');
+        if (visible('#bz-det')) return press('#bz-d-back');
+        return press('#bz-close');
+      }
+      if (isOn('#game')) return press('#g-close');                    // Esmâ oyunu
+      if (isOn('#ua')) return press('#ua-close');                     // Üç aylar
+      if (typeof VIEW !== 'undefined' && VIEW === 'prog' && visible('#pback')) return press('#pback'); // program ayrıntısı
+      if (typeof VIEW !== 'undefined' && VIEW !== 'today' && typeof show === 'function') { show('today'); return true; }
+      return false;
+    };
+    P.App.addListener('backButton', function () {
+      let handled = false;
+      try { handled = goBack(); } catch (e) { handled = false; }
+      if (!handled) safe(function () { return P.App.exitApp(); });
+    });
+  }
+
   /* Uygulama öne gelince bildirimleri tazele (gün değişmiş olabilir) */
   document.addEventListener('visibilitychange', function () {
     if (!document.hidden && window.appNativeReady) safe(window.appNativeReady);
