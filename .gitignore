@@ -1,0 +1,14 @@
+.DS_Store
+node_modules/
+# hazirla.py ile üretilir
+mobil/www/
+mobil/ios/
+# imza anahtarları ve gizli bilgiler asla depoya girmez
+*.jks
+*.keystore
+*.p12
+*.p8
+keystore.properties
+.env
+.dev.vars
+.wrangler/

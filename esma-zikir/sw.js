@@ -1,0 +1,4 @@
+const C='ez-v10';const F=['./','index.html','manifest.webmanifest','js/strings.js','js/data.js','js/ayat.js','js/dates.js','js/share.js','vendor/adhan.min.js','js/prayer.js','js/app.js','js/game.js','js/ucaylar.js','js/tesbih.js','js/birlikte.js','avatar.jpg','kapi.jpg','semazen.jpg','icon-192.png','icon-512.png'];
+self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(F)))});
+self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x))))));
+self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request).then(res=>{const cp=res.clone();if(res.ok&&(e.request.url.startsWith(self.location.origin)||e.request.url.includes('fonts.g')))caches.open(C).then(c=>c.put(e.request,cp));return res}).catch(()=>caches.match('index.html'))))});

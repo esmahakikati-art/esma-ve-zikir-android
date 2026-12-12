@@ -1,0 +1,25 @@
+{
+  "appId": "com.pinarozkan.esmazikir",
+  "appName": "Esmâ ve Zikir",
+  "webDir": "www",
+  "backgroundColor": "#061812",
+  "ios": {
+    "contentInset": "never",
+    "backgroundColor": "#061812"
+  },
+  "android": {
+    "backgroundColor": "#061812"
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 1200,
+      "launchAutoHide": true,
+      "backgroundColor": "#061812",
+      "showSpinner": false
+    },
+    "LocalNotifications": {
+      "iconColor": "#C9A04A",
+      "smallIcon": "ic_stat_esma"
+    }
+  }
+}

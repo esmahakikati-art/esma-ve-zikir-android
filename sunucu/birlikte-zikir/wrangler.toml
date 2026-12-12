@@ -1,0 +1,12 @@
+name = "birlikte-zikir"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "birlikte-zikir"
+database_id = "BURAYA_D1_KIMLIGI"   # npx wrangler d1 create birlikte-zikir çıktısındaki database_id
+
+[vars]
+APPSTORE_URL = ""   # yayınlanınca App Store bağlantısı
+PLAY_URL = ""       # yayınlanınca Google Play bağlantısı
