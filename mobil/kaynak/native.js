@@ -159,11 +159,16 @@
     window.NATIVE.premium = {
       fiyatlar: async function () {
         const o = {};
-        (await getir()).forEach(function (p) { if (!o[p.identifier]) o[p.identifier] = p.priceString; });
+        // Deneme teklifleri de ayrı satır gelir (fiyatı 0); gösterilecek fiyat planın en yüksek fiyatıdır
+        const en = {};
+        (await getir()).forEach(function (p) { if (!en[p.identifier] || p.price > en[p.identifier].price) en[p.identifier] = p; });
+        Object.keys(en).forEach(function (k) { o[k] = en[k].priceString; });
         return o;
       },
       abone: async function (plan) {
-        const p = (await getir()).find(function (x) { return x.identifier === plan; });
+        // Kişi denemeye uygunsa en düşük fiyatlı teklif (ücretsiz deneme) seçilir; Google uygunluğu kendisi denetler
+        const p = (await getir()).filter(function (x) { return x.identifier === plan; })
+          .sort(function (a, b) { return a.price - b.price; })[0];
         const t = await NP.purchaseProduct({
           productIdentifier: URUN, productType: SUBS, planIdentifier: plan,
           offerToken: p && p.offerToken ? p.offerToken : undefined
