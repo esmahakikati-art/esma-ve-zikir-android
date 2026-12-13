@@ -88,10 +88,10 @@ function mzHesapla(){
   setTimeout(()=>{mzSonuc(r);mzKart()},1700);
 }
 function mzMerak(r){ /* sonucun gerçek puanlarından üretilen yarım kalan cümle */
-  const A=MZ[r.e],B=MZ[r.e2],pB=r.p[MZ_E.indexOf(r.e2)];
+  const A=MZ[r.e],B=MZ[r.e2],pB=r.p[MZ_E.indexOf(r.e2)],g=pB>=38?'güçlü':pB>=25?'belirgin':'sessiz';
   if(!pB)return `Cevaplarının hepsi tek bir mizaçta toplandı. Bu sık görülmez: ${A.ad.toLowerCase()} sende hem en büyük gücün hem de en kolay dengesini kaybettiğin yer. Bu kadar baskın bir ${A.ad.toLowerCase()} mizacın asıl sınandığı an genellikle`;
-  if(MZ_ZIT[r.e]===r.e2)return `Sonucunda dikkatimi çeken bir şey var: ${A.ad.toLowerCase()} mizacın baskın, ama hemen arkasında ona zıt bir ${B.ad.toLowerCase()} duruyor (%${pB}). Bu iki zıt mizaç bir arada olunca insan dışarıdan ${A.dis} görünür, içeride ise ${B.ic} taşır. Bu gerilimin düğümlendiği yer çoğu zaman`;
-  return `${A.ad} mizacına güçlü bir ${B.ad.toLowerCase()} eşlik ediyor (%${pB}). Bu ikili sana nadir bir denge veriyor; ama aynı ikili, farkında olmadan seni en çok yoran döngüyü de besliyor. Bu döngü genellikle`;
+  if(MZ_ZIT[r.e]===r.e2)return `Sonucunda dikkatimi çeken bir şey var: ${A.ad.toLowerCase()} mizacın baskın, ama arkasında ona zıt, ${g} bir ${B.ad.toLowerCase()} duruyor (%${pB}). Bu iki zıt mizaç bir arada olunca insan dışarıdan ${A.dis} görünür, içeride ise ${B.ic} taşır. Bu gerilimin düğümlendiği yer çoğu zaman`;
+  return `${A.ad} mizacına ${g} bir ${B.ad.toLowerCase()} eşlik ediyor (%${pB}). Bu ikili sana nadir bir denge veriyor; ama aynı ikili, farkında olmadan seni en çok yoran döngüyü de besliyor. Bu döngü genellikle`;
 }
 function mzSonuc(r){
   const m=MZ[r.e],zp=PS(m.zikir[0]);
@@ -105,7 +105,7 @@ function mzSonuc(r){
   ${m.esma.map(([i,w])=>`<div class="card mz-es"><div class="ar">${NAMES[i].ar}</div><div style="flex:1"><b>${esc(yaName(i))}</b><div class="sub">${esc(mn(i))}</div><div class="mz-w">${w}</div></div><button class="chip" data-es="${i}">33 ▸</button></div>`).join('')}
   <div class="card mz-es"><div class="ar uzun">${zp?zp.a:''}</div><div style="flex:1"><b>${zp?esc(zp.t.tr):''}</b><div class="mz-w">${m.zikir[1]}</div></div><button class="chip" data-zk="${m.zikir[0]}">${zp?zp.q[0].c:33} ▸</button></div>
   <div class="card mt mz-merak"><div class="tag">Sonucunda bir şey dikkatimi çekti</div>
-    <p>${mzMerak(r)} <span class="mz-bulut">kendini en güvende hissettiğin ilişkide ortaya çıkar. Bunu fark etmediğinde aynı yorgunluk tekrar tekrar gelir; fark ettiğinde ise mizacın sana yük değil kanat olur. Bunun için sana özel bir esmâ düzeni ve günlük küçük bir pratik gerekir.</span></p>
+    <p>${mzMerak(r)} <span class="mz-bulut">hayatının belli bir alanında, çoğu zaman en yakın ilişkilerinde kendini gösterir. Bunu fark etmediğinde aynı yorgunluk tekrar tekrar gelir; fark ettiğinde ise mizacın sana yük değil kanat olur. Bunun için sana özel bir esmâ düzeni ve günlük küçük bir pratik gerekir.</span></p>
     <div class="mz-kilit">${MZ_KILIT}<span>Devamını Pınar Hanım seninle birebir konuşuyor</span></div></div>
   <div class="card mt mz-prem"><img src="avatar.jpg" alt="Pınar Özkan" class="mz-av">
     <b class="serif">Daha fazlası için Pınar Hanım'la birebir</b>
