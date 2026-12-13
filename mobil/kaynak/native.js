@@ -221,6 +221,8 @@
         if (visible('#mz-premium')) return press('#mz-pgeri');
         return press('#mz-kapa');
       }
+      if (isOn('#niyet')) return press('#ny-kapa');                  // niyet defteri
+      if (isOn('#kelam')) return press('#km-kapa');                  // kelam koçu
       if (isOn('#onb')) {                                             // ilk tanıtım: bir önceki adım
         const steps = Array.prototype.slice.call(document.querySelectorAll('#onb .ob'));
         const k = steps.findIndex(function (e) { return e.classList.contains('on'); });
