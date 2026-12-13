@@ -13,7 +13,8 @@ function mzBirebir(r){const m=r&&MZ[r.e];
   return MZ_WA?`https://wa.me/${MZ_WA}?text=${encodeURIComponent(msg)}`:MZ_IG}
 /* Premium abonelik planları. Fiyatlar telefonda Google Play'den okunur; okunamazsa burada yazan görünür.
    id'ler Play Console'daki "premium" aboneliğinin temel plan id'leriyle aynı olmalı. */
-const MZ_PLAN=[{id:'yillik',ad:'Yıllık',fiyat:'— TL / yıl',not:'En avantajlı'},{id:'aylik',ad:'Aylık',fiyat:'— TL / ay'}];
+const MZ_PLAN=[{id:'yillik',ad:'Yıllık',fiyat:'599 TL / yıl',not:'Ayda ~50 TL'},{id:'aylik',ad:'Aylık',fiyat:'99 TL / ay'}];
+const MZ_DENEME=3; /* Play Console'da ücretsiz deneme teklifi kurulduysa gün sayısı; yoksa 0 */
 
 const MZ_E=['ates','hava','su','toprak'];
 const MZ_SORU=[
@@ -187,9 +188,9 @@ function mzPremium(){
     <div class="mz-soz">${r?`${MZ[r.e].ad} mizacına özel, adım adım`:'Mizacına özel, adım adım'}</div></div>
   <div class="card mt"><ul class="mz-l ok">${mzFayda(r).map(x=>`<li>${x}</li>`).join('')}</ul></div>
   <div class="mz-plan">${MZ_PLAN.map(p=>`<button class="mz-p ${MZS.plan===p.id?'on':''}" data-plan="${p.id}">${p.not?`<em>${p.not}</em>`:''}<b>${p.ad}</b><span data-fiyat="${p.id}">${p.fiyat}</span></button>`).join('')}</div>
-  <button class="btn block mt" id="mz-al">Abone ol</button>
+  <button class="btn block mt" id="mz-al">${MZ_DENEME?`${MZ_DENEME} gün ücretsiz başla`:'Abone ol'}</button>
   <button class="linkbtn" id="mz-geriyukle" style="margin-top:8px">Satın alımlarımı geri yükle</button>
-  <p class="foot">Ödeme Google Play hesabından alınır. Abonelik, iptal edilmediği sürece dönem sonunda kendiliğinden yenilenir; istediğin zaman Google Play › Abonelikler'den iptal edebilirsin.</p>`;
+  <p class="foot">${MZ_DENEME?`İlk ${MZ_DENEME} gün ücretsizdir; deneme bitmeden iptal edersen ücret alınmaz. `:''}Ödeme Google Play hesabından alınır. Abonelik, iptal edilmediği sürece dönem sonunda kendiliğinden yenilenir; istediğin zaman Google Play › Abonelikler'den iptal edebilirsin.</p>`;
   mzEkran('mz-premium');
   const N=window.NATIVE&&NATIVE.premium;
   if(N)N.fiyatlar().then(f=>{for(const k in f){const e=$(`[data-fiyat="${k}"]`);if(e&&f[k])e.textContent=f[k]+(k==='yillik'?' / yıl':' / ay')}}).catch(()=>{});
