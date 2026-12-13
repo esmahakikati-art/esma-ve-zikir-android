@@ -132,6 +132,65 @@
     };
   }
 
+  /* Premium abonelik: Google Play Billing (@capgo/native-purchases). Sunucu gerekmez.
+     Play Console'da: abonelik ürünü "premium", temel planları "aylik" ve "yillik".
+     Uygulama tarafı (js/mizac.js) şunu bekler:
+       NATIVE.premium = { fiyatlar() -> {aylik:'₺..', yillik:'₺..'}, abone(plan) -> true/false,
+                          durum() -> true/false, geriYukle() -> true/false, yonet() }
+     Durum değişince window.onPremium(aktifMi) çağrılır. */
+  const NP = P.NativePurchases;
+  if (NP) {
+    const URUN = 'premium', SUBS = 'subs';
+    const aktif = function (list) {
+      return (list || []).some(function (t) {
+        return t.productIdentifier === URUN && (t.purchaseState === '1' || t.isActive === true);
+      });
+    };
+    const bildir = function (on) { safe(function () { if (window.onPremium) window.onPremium(on); }); return on; };
+    let urunler = null;
+    const getir = async function () {
+      if (urunler) return urunler;
+      const r = await NP.getProducts({ productIdentifiers: [URUN], productType: SUBS });
+      urunler = r.products || [];
+      setTimeout(function () { urunler = null; }, 10 * 60 * 1000); // teklif bilgileri eskir
+      return urunler;
+    };
+    window.NATIVE = window.NATIVE || {};
+    window.NATIVE.premium = {
+      fiyatlar: async function () {
+        const o = {};
+        // Deneme teklifleri de ayrı satır gelir (fiyatı 0); gösterilecek fiyat planın en yüksek fiyatıdır
+        const en = {};
+        (await getir()).forEach(function (p) { if (!en[p.identifier] || p.price > en[p.identifier].price) en[p.identifier] = p; });
+        Object.keys(en).forEach(function (k) { o[k] = en[k].priceString; });
+        return o;
+      },
+      abone: async function (plan) {
+        // Kişi denemeye uygunsa en düşük fiyatlı teklif (ücretsiz deneme) seçilir; Google uygunluğu kendisi denetler
+        const p = (await getir()).filter(function (x) { return x.identifier === plan; })
+          .sort(function (a, b) { return a.price - b.price; })[0];
+        const t = await NP.purchaseProduct({
+          productIdentifier: URUN, productType: SUBS, planIdentifier: plan,
+          offerToken: p && p.offerToken ? p.offerToken : undefined
+        });
+        return bildir(!!t && (t.purchaseState === '1' || t.isActive === true || t.purchaseState === undefined));
+      },
+      durum: async function () {
+        const r = await NP.getPurchases({ productType: SUBS });
+        return bildir(aktif(r.purchases));
+      },
+      geriYukle: async function () {
+        await NP.restorePurchases();
+        return window.NATIVE.premium.durum();
+      },
+      yonet: function () { return NP.manageSubscriptions().catch(function () {}); }
+    };
+    // Açılışta ve uygulama öne gelince abonelik durumu tazelenir (iptal/iade de böylece yansır)
+    const tazele = function () { safe(function () { return window.NATIVE.premium.durum(); }); };
+    tazele();
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) tazele(); });
+  }
+
   /* Davet bağlantısı: esmazikir://bz/KOD (Birlikte Zikir). Uygulama kapalıyken açıldıysa ilk URL de okunur. */
   if (P.App) {
     const openUrl = function (u) {
@@ -157,6 +216,11 @@
       }
       if (isOn('#done')) return press('#d-next');                     // tur bitti ekranı: "Devam"
       if (isOn('#agac')) return press('#agac-close');                // zeytin ağacı görünümü
+      if (isOn('#mizac')) {                                          // mizaç testi: soruda geri, değilse kapat
+        if (visible('#mz-test')) return press('#mz-geri');
+        if (visible('#mz-premium')) return press('#mz-pgeri');
+        return press('#mz-kapa');
+      }
       if (isOn('#onb')) {                                             // ilk tanıtım: bir önceki adım
         const steps = Array.prototype.slice.call(document.querySelectorAll('#onb .ob'));
         const k = steps.findIndex(function (e) { return e.classList.contains('on'); });
