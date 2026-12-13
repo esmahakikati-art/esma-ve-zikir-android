@@ -395,7 +395,7 @@ if(!standalone&&/iphone|ipad|ipod/i.test(navigator.userAgent)&&!window.Capacitor
 $('#install-btn').onclick=async()=>{if(deferred){deferred.prompt();await deferred.userChoice;deferred=null;$('#install-card').classList.remove('on')}};
 
 /* ---------- başlat ---------- */
-function renderAll(){if(typeof gRenderHome==='function')gRenderHome();renderToday();renderCounter();renderList();drawDial();if(VIEW==='prog'){$('#p-detail').style.display==='block'?0:renderProgList()}renderTimes();if(window.mzKart)mzKart()}
+function renderAll(){if(typeof gRenderHome==='function')gRenderHome();renderToday();renderCounter();renderList();drawDial();if(VIEW==='prog'){$('#p-detail').style.display==='block'?0:renderProgList()}renderTimes();if(window.mzKart)mzKart();if(window.nyKart)nyKart();if(window.kmKart)kmKart()}
 window.appNativeReady=function(){renderTimes();renderSettings();scheduleNotifs()};
 applyLang();renderAll();
 if(!LS.get('onb',0)&&!Object.keys(LS.get('stats',{})).length)obShow(0);else LS.set('onb',1);

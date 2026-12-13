@@ -469,7 +469,7 @@ nav button span{white-space:nowrap}
 .mz-giris b{font-family:'Cormorant Garamond',serif;font-size:21px;font-weight:600;display:block}
 .mz-giris .chev{color:var(--gold);font-size:22px}
 .mz-ik{fill:none;stroke:var(--c);stroke-width:4;stroke-linejoin:round;filter:drop-shadow(0 0 10px var(--c))}
-#mizac{padding-bottom:0}
+#mizac{padding-bottom:0;z-index:72}
 .mz-ek{min-height:calc(100% - 60px)}
 #mz-bas-in{text-align:center;padding-top:20px}
 .mz-ikler{display:flex;justify-content:center;gap:12px;margin:18px 0 22px}
@@ -522,6 +522,57 @@ nav button span{white-space:nowrap}
 .mz-il{display:flex;gap:12px;align-items:flex-start;margin-top:12px}.mz-il svg{flex:none;margin-top:4px}
 .mz-p2{font-size:15px;line-height:1.55;margin-top:8px;color:#e9dcc0}
 .mz-yapis{position:sticky;bottom:0;margin:18px -20px 0;padding:12px 20px calc(env(safe-area-inset-bottom) + 14px);background:linear-gradient(transparent,var(--navy) 35%)}
+
+/* niyet defteri ve kelam koçu */
+.nk-iki{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.nk-g{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:4px;padding:14px;border-color:rgba(201,160,74,.55);min-height:112px}
+.nk-g svg{width:26px;height:26px;fill:none;stroke:var(--gold2);stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round;margin-bottom:4px}
+.nk-g b{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:600;line-height:1.1}.nk-g .sub{font-size:12.5px;line-height:1.35}
+.ny-soz{text-align:center;margin:18px 6px 4px;position:relative}
+.ny-tirnak{font-family:'Cormorant Garamond',serif;font-size:70px;line-height:.6;color:var(--gold);opacity:.7;height:30px}
+.ny-soz p{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:600;font-size:27px;line-height:1.25;background:var(--foil);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ny-soz small{display:block;margin-top:8px;font-family:Cinzel,serif;font-size:11.5px;letter-spacing:.14em;color:var(--gold2)}
+.ny-hadis{margin-top:14px;font-size:13px;color:#d9cdb3;line-height:1.5}.ny-hadis span{display:block;font-size:11px;color:#7d7259}
+#niyet textarea,#niyet input,#kelam textarea{width:100%;background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:14px;padding:12px 14px;color:var(--ivory);font:inherit;font-size:15.5px;line-height:1.45;outline:none;resize:vertical}
+#niyet textarea:focus,#niyet input:focus,#kelam textarea:focus{border-color:var(--gold)}
+#ny-n{margin-top:10px;font-family:'Cormorant Garamond',serif;font-size:20px}
+.ny-hz{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:10px -16px 0;padding:0 16px}.ny-hz::-webkit-scrollbar{display:none}
+.ny-hz .chip{flex:none;font-size:13px;padding:6px 12px}
+.ny-l{display:block;margin-top:14px;font-size:13.5px;color:var(--gold2)}.ny-l span{color:#7d7259;font-size:12px}
+.ny-l input,.ny-l textarea{margin-top:6px}
+.ny-plan{display:flex;align-items:center;gap:8px;margin-top:6px}.ny-plan em{flex:none;width:58px;font-style:italic;font-family:'Cormorant Garamond',serif;font-size:17px;color:var(--ivory)}
+.ny-metin{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:600;line-height:1.3;margin-top:10px}
+.ny-alt{margin-top:12px;font-size:14px;line-height:1.5;color:#e9dcc0}.ny-alt span{display:block;font-size:11.5px;color:var(--gold);letter-spacing:.06em;margin-bottom:2px}
+.ny-aksam b.serif{display:block;font-size:20px;font-weight:600;margin-top:6px}
+.ny-durum{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.ny-durum .chip{font-size:13px}
+.ny-sef{margin-top:10px;font-style:italic}
+.ny-sat{padding:12px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.45}.ny-sat:first-of-type{border-top:0}
+.ny-tar{font-size:12px;color:var(--muted);margin-bottom:3px}.ny-tar i{font-style:normal}.ny-tar .d-evet{color:var(--gold2)}.ny-tar .d-yarin{color:var(--terra)}
+.ny-sk{font-size:13px;color:#bfb39a;margin-top:3px}
+.ny-kilit,.km-kl{width:100%;display:flex;align-items:center;justify-content:center;gap:8px;margin-top:10px;padding:10px;border:1px dashed var(--gold);border-radius:14px;color:var(--gold2);font-size:13.5px}
+.ny-hs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0 4px}.ny-hs b{display:block;font-family:Cinzel,serif;font-size:26px;color:var(--gold2)}.ny-hs span{font-size:12.5px;color:var(--muted)}
+.nk-git{display:flex;align-items:center;gap:12px;width:100%;text-align:left}.nk-git>span:first-child{flex:1}.nk-git b{display:block;font-family:'Cormorant Garamond',serif;font-size:19px}.nk-git .chev{color:var(--gold);font-size:22px}
+.nk-bilim summary{font-family:'Cormorant Garamond',serif;font-size:19px;font-weight:600;cursor:pointer;color:var(--gold2)}
+.nk-bilim p{font-size:14px;line-height:1.55;margin-top:10px;color:#e9dcc0}.nk-bilim p b{color:var(--ivory)}
+.nk-bilim .nk-kay{font-size:11.5px;color:#7d7259}
+.km-bas{text-align:center;margin-top:12px}.km-bas h1{font-size:30px}.km-bas .sub{font-size:14.5px;line-height:1.6;margin-top:10px}
+.km-gk{display:flex;align-items:center;gap:10px;margin:10px 0 8px;flex-wrap:wrap}
+.km-gk s,.km-soz summary s,.km-def s{color:var(--terra);text-decoration-thickness:1.5px}
+.km-gk s{font-size:19px}.km-gk b{font-family:'Cormorant Garamond',serif;font-size:21px;color:var(--gold2)}.km-gk .chev{color:var(--gold)}
+#km-t{margin-top:10px}
+.km-isa{margin-top:12px;font-size:16px;line-height:1.6;padding:10px 12px;border-radius:12px;background:rgba(0,0,0,.18)}
+.km-isa mark{background:rgba(181,86,58,.35);color:#ffd9c9;border-radius:5px;padding:0 3px;text-decoration:underline wavy var(--terra)}
+.km-bul{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}.km-bul b{font-family:'Cormorant Garamond',serif;font-size:19px}
+.km-bul p,.km-soz p{font-size:14px;line-height:1.5;color:#e9dcc0;margin-top:4px}
+.km-tur{font-size:11.5px;color:var(--gold);letter-spacing:.04em;text-align:right}
+.km-yer{font-size:14px;margin-top:6px;color:var(--gold2)}.km-yer i{font-family:'Cormorant Garamond',serif;font-size:17px;color:var(--ivory)}
+.km-temiz{margin-top:12px;font-size:14.5px;color:var(--gold2)}
+.km-es{display:flex;align-items:center;gap:12px;margin-top:10px}.km-es b{font-family:'Cormorant Garamond',serif;font-size:18px}.km-es .chip{flex:none;border-color:var(--gold);color:var(--gold2)}
+.km-soz{border-top:1px solid var(--line);padding:11px 0}.km-soz:first-of-type{margin-top:8px}
+.km-soz summary{display:flex;justify-content:space-between;gap:10px;cursor:pointer;list-style:none;font-size:15px}.km-soz summary::-webkit-details-marker{display:none}
+.km-soz summary span{color:var(--gold2);font-size:13.5px;text-align:right}.km-soz .km-tur{text-align:left;margin-top:8px}
+.km-def{padding:10px 0;border-top:1px solid var(--line);font-size:14.5px;line-height:1.45}.km-def:first-of-type{border-top:0;margin-top:6px}.km-def b{display:block;font-weight:500;color:var(--gold2);margin-top:2px}
+.km-hafta b.serif{font-size:20px;display:block;margin:8px 0}.km-hafta .mz-b{grid-template-columns:96px 1fr 30px;text-align:left}.km-hafta .sub{margin-top:10px}
 </style>
 
 </head>
@@ -550,6 +601,7 @@ nav button span{white-space:nowrap}
   </div>
   <div class="st-note" id="st-note"></div>
   <button class="card mt mz-giris"><span class="mz-gi"></span><span style="flex:1"><b class="mz-gt"></b><span class="sub mz-gs"></span></span><span class="chev">›</span></button>
+  <div class="nk-iki"><button class="card nk-g" id="ny-giris"><svg viewBox="0 0 24 24"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11M9 8h6"/></svg><b>Niyet defteri</b><span class="sub" id="ny-gs"></span></button><button class="card nk-g" id="km-giris"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg><b>Kelam koçu</b><span class="sub" id="km-gs"></span></button></div>
   <div class="card mt holy" id="holy-card" style="display:none">
     <div class="holy-ic"><svg viewBox="0 0 24 24"><path d="M15.5 3.5A8.5 8.5 0 1 0 20.5 15 7 7 0 0 1 15.5 3.5z"/><path d="M18.5 4.5l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z"/></svg></div>
     <div class="holy-t"><div class="tag" id="holy-tag"></div><b id="holy-name"></b><div class="sub" id="holy-when"></div></div>
@@ -834,6 +886,15 @@ nav button span{white-space:nowrap}
   <div class="mz-ek" id="mz-premium" style="display:none"></div>
 </div>
 
+<div class="full" id="niyet">
+  <div class="g-top"><button class="iconbtn" id="ny-kapa" aria-label="✕">✕</button><div style="flex:1"><div class="tag">Niyet Defteri</div></div></div>
+  <div id="ny-ic"></div>
+</div>
+<div class="full" id="kelam">
+  <div class="g-top"><button class="iconbtn" id="km-kapa" aria-label="✕">✕</button><div style="flex:1"><div class="tag">Kelam Koçu</div></div></div>
+  <div id="km-ic"></div>
+</div>
+
 <!-- ONBOARDING -->
 <div class="full onb" id="onb">
   <div class="ob-top"><button class="iconbtn" id="ob-back"><span class="chev">‹</span></button><div class="dots"><i class="on"></i><i></i><i></i></div><span style="width:44px"></span></div>
@@ -859,6 +920,8 @@ nav button span{white-space:nowrap}
 <script src="js/agac.js"></script>
 <script src="js/mizac.js"></script>
 <script src="js/gunler.js"></script>
+<script src="js/niyet.js"></script>
+<script src="js/kelam.js"></script>
 <script src="js/birlikte.js"></script>
 <script>if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js');</script>
 </body>
