@@ -132,6 +132,60 @@
     };
   }
 
+  /* Premium abonelik: Google Play Billing (@capgo/native-purchases). Sunucu gerekmez.
+     Play Console'da: abonelik ürünü "premium", temel planları "aylik" ve "yillik".
+     Uygulama tarafı (js/mizac.js) şunu bekler:
+       NATIVE.premium = { fiyatlar() -> {aylik:'₺..', yillik:'₺..'}, abone(plan) -> true/false,
+                          durum() -> true/false, geriYukle() -> true/false, yonet() }
+     Durum değişince window.onPremium(aktifMi) çağrılır. */
+  const NP = P.NativePurchases;
+  if (NP) {
+    const URUN = 'premium', SUBS = 'subs';
+    const aktif = function (list) {
+      return (list || []).some(function (t) {
+        return t.productIdentifier === URUN && (t.purchaseState === '1' || t.isActive === true);
+      });
+    };
+    const bildir = function (on) { safe(function () { if (window.onPremium) window.onPremium(on); }); return on; };
+    let urunler = null;
+    const getir = async function () {
+      if (urunler) return urunler;
+      const r = await NP.getProducts({ productIdentifiers: [URUN], productType: SUBS });
+      urunler = r.products || [];
+      setTimeout(function () { urunler = null; }, 10 * 60 * 1000); // teklif bilgileri eskir
+      return urunler;
+    };
+    window.NATIVE = window.NATIVE || {};
+    window.NATIVE.premium = {
+      fiyatlar: async function () {
+        const o = {};
+        (await getir()).forEach(function (p) { if (!o[p.identifier]) o[p.identifier] = p.priceString; });
+        return o;
+      },
+      abone: async function (plan) {
+        const p = (await getir()).find(function (x) { return x.identifier === plan; });
+        const t = await NP.purchaseProduct({
+          productIdentifier: URUN, productType: SUBS, planIdentifier: plan,
+          offerToken: p && p.offerToken ? p.offerToken : undefined
+        });
+        return bildir(!!t && (t.purchaseState === '1' || t.isActive === true || t.purchaseState === undefined));
+      },
+      durum: async function () {
+        const r = await NP.getPurchases({ productType: SUBS });
+        return bildir(aktif(r.purchases));
+      },
+      geriYukle: async function () {
+        await NP.restorePurchases();
+        return window.NATIVE.premium.durum();
+      },
+      yonet: function () { return NP.manageSubscriptions().catch(function () {}); }
+    };
+    // Açılışta ve uygulama öne gelince abonelik durumu tazelenir (iptal/iade de böylece yansır)
+    const tazele = function () { safe(function () { return window.NATIVE.premium.durum(); }); };
+    tazele();
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) tazele(); });
+  }
+
   /* Davet bağlantısı: esmazikir://bz/KOD (Birlikte Zikir). Uygulama kapalıyken açıldıysa ilk URL de okunur. */
   if (P.App) {
     const openUrl = function (u) {

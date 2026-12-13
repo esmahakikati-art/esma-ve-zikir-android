@@ -1,10 +1,18 @@
 /* Mizaç testi: 8 soruda ateş, hava, su ya da toprak mizacı. Ücretsiz kısa sonuç (güçlü ve zorlanılan
-   yanlar, 3 esmâ, 1 zikir) ve devamı için Pınar Hanım'la birebir görüşmeye yönlendirme.
+   yanlar, 3 esmâ, 1 zikir). Devamı Premium abonelikle açılır (Google Play, köprü: kaynak/native.js);
+   daha ileri gitmek isteyen Pınar Hanım'a WhatsApp'tan yazar.
    Fal ya da kader yorumu değildir; bir öz-farkındalık aracıdır. Şimdilik yalnızca Türkçe. */
 'use strict';
 
-/* Premium abonelik planları. Fiyatlar mağazadan gelince güncellenecek; o zamana kadar burada
-   yazan gösterilir. id'ler Google Play'deki abonelik planlarıyla aynı olmalı. */
+/* Pınar Hanım'la birebir görüşme: WhatsApp numarası, ülke koduyla ve yalnızca rakam (ör. 905xxxxxxxxx).
+   Boş bırakılırsa buton Instagram mesajlarına gider. */
+const MZ_WA='905335687899';
+const MZ_IG='https://ig.me/m/pinarozkanofficial';
+function mzBirebir(r){const m=r&&MZ[r.e];
+  const msg=`Merhaba Pınar Hanım, Esmâ ve Zikir uygulamasındaki mizaç testinde ${m?m.ad+' mizacı':'sonucumu'} çıktı. Sizinle birebir görüşmek istiyorum.`;
+  return MZ_WA?`https://wa.me/${MZ_WA}?text=${encodeURIComponent(msg)}`:MZ_IG}
+/* Premium abonelik planları. Fiyatlar telefonda Google Play'den okunur; okunamazsa burada yazan görünür.
+   id'ler Play Console'daki "premium" aboneliğinin temel plan id'leriyle aynı olmalı. */
 const MZ_PLAN=[{id:'yillik',ad:'Yıllık',fiyat:'— TL / yıl',not:'En avantajlı'},{id:'aylik',ad:'Aylık',fiyat:'— TL / ay'}];
 
 const MZ_E=['ates','hava','su','toprak'];
@@ -55,7 +63,7 @@ const MZ_IKON={ /* klasik element üçgenleri */
 const mzIkon=(e,s=64)=>`<svg class="mz-ik" viewBox="0 0 100 100" width="${s}" height="${s}" style="--c:${MZ[e].renk}">${MZ_IKON[e]}</svg>`;
 const MZ_KILIT='<svg viewBox="0 0 24 24" class="mz-kl"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
 
-const MZS={i:0,cev:[],sira:[]};
+const MZS={i:0,cev:[],sira:[],dinle:[]};
 const mzAyar=()=>LANG==='tr';
 function mzKart(){
   const r=LS.get('mizac',null),on=mzAyar();
@@ -88,16 +96,47 @@ function mzHesapla(){
   LS.set('mizac',r);mzEkran('mz-oku');$('#mz-bar').style.width='100%';
   setTimeout(()=>{mzSonuc(r);mzKart()},1700);
 }
+/* ---------- Premium içerik (TASLAK: Pınar Hanım'ın onayından geçmeli) ----------
+   katki: ikincil mizaç olarak kişiye kattığı; anlar: zor an, zikir (hazır zikir id'si ya da {i:esmâ}),
+   sayı, kısa not; iyi/yor: onu tamamlayan ve yoran mizaç. */
+const MZ_PRO={
+ ates:{katki:'cesaret ve harekete geçme gücü',
+  anlar:[['Öfke kabardığında','lahavle',33,'Sözü söylemeden önce kalbi serinletir.'],['Sonuç gecikince',{i:98},33,'Acele eden kalbe sabır.'],['Tükendiğini hissettiğinde',{i:5},33,'İçindeki ateşi esenliğe çevirir.']],
+  iyi:['hava','Hava ateşini besler; fikirlerle cesaretin buluşur.'],yor:['su','Su seni söndürüyormuş gibi gelir; oysa sana yavaşlamayı en iyi o öğretir.']},
+ hava:{katki:'hafiflik ve yeni bir bakış açısı',
+  anlar:[['Zihnin dağıldığında','tevhid',100,'Dağınık düşünceleri tek merkezde toplar.'],['Karar veremediğinde',{i:97},33,'Doğru yöne yönelmek için.'],['Bir işi yarım bırakmak üzereyken',{i:54},33,'Sebat ve sağlamlık için.']],
+  iyi:['ates','Ateş fikirlerine yön ve cesaret verir.'],yor:['toprak','Toprak sana ağır ve kısıtlayıcı gelir; oysa fikirlerine kök salmayı en iyi o öğretir.']},
+ su:{katki:'şefkat ve derin bir sezgi',
+  anlar:[['Başkasının derdini yüklendiğinde','hasbunallah',33,'Yükü asıl Sahibine bırakmayı hatırlatır.'],['Kaygı bastırdığında',{i:6},33,'Güven ve emniyet için.'],['Kırıldığında',{i:30},33,'İnce kalbe lütufla dokunur.']],
+  iyi:['toprak','Toprak suyuna yatak olur; duygularına güvenli bir zemin verir.'],yor:['ates','Ateşin hızı seni kırabilir; ama sana kendini korumayı en iyi o öğretir.']},
+ toprak:{katki:'sabır ve sağlam bir zemin',
+  anlar:[['Endişe büyüdüğünde','hamd',33,'Endişeyi şükre çevirir.'],['Bir kapı kapandığında',{i:18},33,'Yeni kapıların açılması için.'],['Kendine yüklendiğinde',{i:47},33,'Kendine de sevgiyle bakmak için.']],
+  iyi:['su','Su toprağını yumuşatır, emeğine hayat verir.'],yor:['hava','Havanın değişkenliği seni huzursuz eder; ama sana esnemeyi en iyi o öğretir.']}
+};
+const mzPre=()=>!!LS.get('premium',false);
+function mzTip(r){const pB=r.p[MZ_E.indexOf(r.e2)];return !pB?'saf':MZ_ZIT[r.e]===r.e2?'zit':'es'}
 function mzMerak(r){ /* sonucun gerçek puanlarından üretilen yarım kalan cümle */
-  const A=MZ[r.e],B=MZ[r.e2],pB=r.p[MZ_E.indexOf(r.e2)],g=pB>=38?'güçlü':pB>=25?'belirgin':'sessiz';
-  if(!pB)return `Cevaplarının hepsi tek bir mizaçta toplandı. Bu sık görülmez: ${A.ad.toLowerCase()} sende hem en büyük gücün hem de en kolay dengesini kaybettiğin yer. Bu kadar baskın bir ${A.ad.toLowerCase()} mizacın asıl sınandığı an genellikle`;
-  if(MZ_ZIT[r.e]===r.e2)return `Sonucunda dikkatimi çeken bir şey var: ${A.ad.toLowerCase()} mizacın baskın, ama arkasında ona zıt, ${g} bir ${B.ad.toLowerCase()} duruyor (%${pB}). Bu iki zıt mizaç bir arada olunca insan dışarıdan ${A.dis} görünür, içeride ise ${B.ic} taşır. Bu gerilimin düğümlendiği yer çoğu zaman`;
-  return `${A.ad} mizacına ${g} bir ${B.ad.toLowerCase()} eşlik ediyor (%${pB}). Bu ikili sana nadir bir denge veriyor; ama aynı ikili, farkında olmadan seni en çok yoran döngüyü de besliyor. Bu döngü genellikle`;
+  const A=MZ[r.e],B=MZ[r.e2],pB=r.p[MZ_E.indexOf(r.e2)],g=pB>=38?'güçlü':pB>=25?'belirgin':'sessiz',tip=mzTip(r);
+  if(tip==='saf')return `Cevaplarının hepsi tek bir mizaçta toplandı. Bu sık görülmez: ${A.ad.toLowerCase()} sende hem en büyük gücün hem de en kolay dengesini kaybettiğin yer. Bu kadar baskın bir ${A.ad.toLowerCase()} mizacın asıl sınandığı an,`;
+  if(tip==='zit')return `Sonucunda dikkatimi çeken bir şey var: ${A.ad.toLowerCase()} mizacın baskın, ama arkasında ona zıt, ${g} bir ${B.ad.toLowerCase()} duruyor (%${pB}). Bu iki zıt mizaç bir arada olunca insan dışarıdan ${A.dis} görünür, içeride ise ${B.ic} taşır. Bu gerilim çoğu zaman`;
+  return `${A.ad} mizacına ${g} bir ${B.ad.toLowerCase()} eşlik ediyor (%${pB}). Bu ikili sana nadir bir denge veriyor; ama aynı ikili, farkında olmadan seni en çok yoran döngüyü de besliyor. Bu döngü,`;
 }
+function mzDevam(r){ /* yarım kalan cümlenin devamı: Premium'da açık, değilse bulanık */
+  const A=MZ[r.e],B=MZ[r.e2],tip=mzTip(r),z=A.zor[0].toLocaleLowerCase('tr');
+  if(tip==='saf')return `mizacının en güçlü yanının fazlaya kaçtığı andır. Senin için bu çoğu zaman şöyle görünür: ${z}. Bu yüzden günlük düzenin denge esmâlarına ağırlık verir.`;
+  if(tip==='zit')return `en yakın ilişkilerinde ortaya çıkar: dışarıya ${A.dis} görünürken içeride ${B.ic} taşımak insanı yorar. Çözüm iki mizaçtan birini bastırmak değil, ikisine de yer açmaktır. ${B.ad} tarafın sana ${MZ_PRO[r.e2].katki} katıyor; onu saklamak yerine dinlediğinde denge kendiliğinden gelir.`;
+  return `iki mizaçtan biri diğerine feda edildiğinde başlar. ${A.ad} tarafın ${z} ile zorlandığında, ${B.ad.toLocaleLowerCase('tr')} tarafın ona ${MZ_PRO[r.e2].katki} verebilir; yeter ki ona alan aç.`;
+}
+function mzZk(x){ /* {i} esmâ ya da hazır zikir id'si -> [arapça, ad, kuyruk öğesi] */
+  if(typeof x==='object')return [NAMES[x.i].ar,yaName(x.i),{i:x.i}];
+  const p=PS(x);return [p?p.a:'',p?p.t.tr:'',{s:x}];
+}
+function mzDuzen(r){const m=MZ[r.e],p=PS(m.zikir[0]);
+  return m.esma.map(([i])=>({i,c:33})).concat(p?p.q.map(x=>({...x})):[])}
 function mzSonuc(r){
-  const m=MZ[r.e],zp=PS(m.zikir[0]);
+  const m=MZ[r.e],zp=PS(m.zikir[0]),pre=mzPre(),P=MZ_PRO[r.e];
   $('#mz-sonuc').innerHTML=`
-  <div class="mz-bas">${mzIkon(r.e,86)}<div class="tag">Mizacın</div><h1>${m.ad} Mizacı</h1><div class="mz-soz">${m.soz}</div></div>
+  <div class="mz-bas">${mzIkon(r.e,86)}<div class="tag">Mizacın${pre?' · Premium':''}</div><h1>${m.ad} Mizacı</h1><div class="mz-soz">${m.soz}</div></div>
   <div class="card mt mz-bars">${MZ_E.map((e,k)=>`<div class="mz-b"><span>${MZ[e].ad}</span><i><b style="width:${r.p[k]}%;background:${MZ[e].renk}"></b></i><small>%${r.p[k]}</small></div>`).join('')}</div>
   <p class="mz-oz">${m.oz}</p>
   <div class="card mt"><div class="tag">Güçlü yanların</div><ul class="mz-l ok">${m.guc.map(x=>`<li>${x}</li>`).join('')}</ul>
@@ -106,48 +145,69 @@ function mzSonuc(r){
   ${m.esma.map(([i,w])=>`<div class="card mz-es"><div class="ar">${NAMES[i].ar}</div><div style="flex:1"><b>${esc(yaName(i))}</b><div class="sub">${esc(mn(i))}</div><div class="mz-w">${w}</div></div><button class="chip" data-es="${i}">33 ▸</button></div>`).join('')}
   <div class="card mz-es"><div class="ar uzun">${zp?zp.a:''}</div><div style="flex:1"><b>${zp?esc(zp.t.tr):''}</b><div class="mz-w">${m.zikir[1]}</div></div><button class="chip" data-zk="${m.zikir[0]}">${zp?zp.q[0].c:33} ▸</button></div>
   <div class="card mt mz-merak"><div class="tag">Sonucunda bir şey dikkatimi çekti</div>
-    <p>${mzMerak(r)} <span class="mz-bulut">hayatının belli bir alanında, çoğu zaman en yakın ilişkilerinde kendini gösterir. Bunu fark etmediğinde aynı yorgunluk tekrar tekrar gelir; fark ettiğinde ise mizacın sana yük değil kanat olur. Bunun için sana özel bir esmâ düzeni ve günlük küçük bir pratik gerekir.</span></p>
-    <div class="mz-kilit">${MZ_KILIT}<span>Devamını Pınar Hanım seninle birebir konuşuyor</span></div></div>
-  <div class="card mt mz-prem"><img src="avatar.jpg" alt="Pınar Özkan" class="mz-av">
-    <b class="serif">Daha fazlası için Pınar Hanım'la birebir</b>
-    <div class="sub">Test sana yalnızca kapıyı gösterir. Birebir görüşmede mizacını birlikte okuyup sana özel yol haritanı hazırlıyor.</div>
-    <ul class="mz-l kl">
-      <li>İkincil mizacın (${MZ[r.e2].ad}) ve iki mizacının seni nasıl etkilediği</li>
-      <li>Mizacının en çok zorlandığı anlar ve o anlar için zikir düzeni</li>
-      <li>Sana özel 40 günlük esmâ programı</li>
-      <li>İlişkilerde mizacın: seni yoran ve seni tamamlayan mizaçlar</li></ul>
-    <button class="btn block mt" id="mz-cta" data-prem="1">Premium'u keşfet</button></div>
+    <p>${mzMerak(r)} <span class="${pre?'':'mz-bulut'}">${mzDevam(r)}</span></p>
+    ${pre?'':`<button class="mz-kilit" data-prem="1">${MZ_KILIT}<span>Devamı Premium'da</span></button>`}</div>
+  ${pre?mzAcik(r):mzKilitli(r)}
+  <div class="card mt mz-wa"><div class="tag">Daha ileri gitmek istersen</div>
+    <b class="serif">Pınar Hanım'la birebir</b>
+    <div class="sub">Mizacını Pınar Hanım'la birebir konuşmak, sana özel bir yol haritası çıkarmak istersen WhatsApp'tan yazman yeterli. Görüşme ve ücret bilgisini oradan alırsın.</div>
+    <a class="btn ghost block mt" href="${mzBirebir(r)}" target="_blank" rel="noopener">WhatsApp'tan Pınar Hanım'a yaz</a></div>
   <button class="linkbtn" id="mz-pay"><svg viewBox="0 0 24 24"><path d="M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>Sonucumu paylaş</span></button>
   <button class="linkbtn" id="mz-yeni" style="margin-top:4px">Testi yeniden çöz</button>
+  ${pre&&window.NATIVE&&NATIVE.premium?'<button class="linkbtn" id="mz-yonet" style="margin-top:4px">Aboneliğimi yönet</button>':''}
   <p class="foot">Bu test bir öz-farkındalık aracıdır; fal, kader yorumu ya da tıbbi bir değerlendirme değildir. Mizaç anlayışı klasik ahlât (dört unsur) geleneğinden ilham alır.</p>
-  <div class="mz-yapis" id="mz-yapis"><button class="btn block" data-prem="1">Daha fazlası için Pınar Hanım'la</button></div>`;
+  ${pre?'':`<div class="mz-yapis" id="mz-yapis"><button class="btn block" data-prem="1">Mizacının tamamını aç</button></div>`}`;
   mzEkran('mz-sonuc');
-  if(window.IntersectionObserver){if(MZS.io)MZS.io.disconnect();MZS.io=new IntersectionObserver(en=>{$('#mz-yapis').classList.toggle('gizli',en[0].isIntersecting)},{root:$('#mizac')});MZS.io.observe($('#mz-cta'))}
+  if(!pre&&window.IntersectionObserver){if(MZS.io)MZS.io.disconnect();MZS.io=new IntersectionObserver(en=>{const y=$('#mz-yapis');if(y)y.classList.toggle('gizli',en[0].isIntersecting)},{root:$('#mizac')});MZS.io.observe($('#mz-cta'))}
 }
+function mzKilitli(r){
+  return `<div class="card mt mz-prem"><img src="avatar.jpg" alt="Pınar Özkan" class="mz-av">
+    <div class="tag">Premium</div><b class="serif">Mizacının tamamını aç</b>
+    <div class="sub">Pınar Hanım'ın hazırladığı derin yorum ve zikir düzenleri, abone olunca hemen açılır.</div>
+    <ul class="mz-l kl">${mzFayda(r).map(x=>`<li>${x}</li>`).join('')}</ul>
+    <button class="btn block mt" id="mz-cta" data-prem="1">Premium'u aç</button></div>`}
+const MZ_FAYDA_EK=[]; /* diğer Premium özellikler PREMIUM.fayda(...) ile kendi satırını ekler */
+const mzFayda=r=>(r?[`Mizacının tam yorumu: ikincil mizacın (${MZ[r.e2].ad}) ve yarım kalan yorumun devamı`,'Zorlandığın 3 an ve her biri için zikir','İlişkilerde mizacın: seni tamamlayan ve seni yoran mizaç','Sana özel günlük esmâ düzeni, tek dokunuşla zikirmatikte']:['Mizaç testinin tam yorumu, zor anlar için zikirler ve günlük esmâ düzeni']).concat(MZ_FAYDA_EK);
+function mzAcik(r){const P=MZ_PRO[r.e],B=MZ[r.e2];
+  return `<div class="card mt"><div class="tag">İkincil mizacın: ${B.ad}</div>
+    <p class="mz-p2">${mzTip(r)==='saf'?'Cevaplarında ikinci bir mizaç belirmedi; bu yüzden düzenin tamamen denge üzerine kurulu.':`${B.ad} sana ${MZ_PRO[r.e2].katki} katıyor. ${B.oz.split('. ')[0]}.`}</p></div>
+  <div class="card mt"><div class="tag">Zorlandığın anlarda</div>
+    ${P.anlar.map(([an,z,c,not])=>{const [ar,ad,q]=mzZk(z);return `<div class="mz-an"><div style="flex:1"><b>${an}</b><div class="sub">${esc(ad)} · ${c}</div><div class="mz-w">${not}</div></div><button class="chip" data-q='${JSON.stringify({...q,c})}'>${c} ▸</button></div>`}).join('')}</div>
+  <div class="card mt"><div class="tag">İlişkilerde mizacın</div>
+    <div class="mz-il">${mzIkon(P.iyi[0],30)}<div><b>Seni tamamlayan: ${MZ[P.iyi[0]].ad}</b><div class="mz-w">${P.iyi[1]}</div></div></div>
+    <div class="mz-il">${mzIkon(P.yor[0],30)}<div><b>Seni yoran: ${MZ[P.yor[0]].ad}</b><div class="mz-w">${P.yor[1]}</div></div></div></div>
+  <div class="card mt mz-prem"><div class="tag">Günlük düzenin</div><b class="serif">${MZ[r.e].esma.map(([i])=>esc(yaName(i))).join(' · ')}</b>
+    <div class="sub">Her biri 33 kez, ardından ${esc(PS(MZ[r.e].zikir[0]).t.tr)}. Her gün tek dokunuşla başlat.</div>
+    <button class="btn block mt" id="mz-duzen">Günlük düzenimi başlat</button></div>`}
 function mzPremium(){
-  const r=LS.get('mizac',null),m=r&&MZ[r.e];MZS.plan=MZS.plan||MZ_PLAN[0].id;
+  const r=LS.get('mizac',null);MZS.plan=MZS.plan||MZ_PLAN[0].id;
   $('#mz-premium').innerHTML=`
   <button class="linkbtn" id="mz-pgeri" style="margin:4px 0 0"><span class="chev">‹</span><span>Sonucuma dön</span></button>
-  <div class="mz-bas"><img src="avatar.jpg" alt="Pınar Özkan" class="mz-av"><div class="tag">Premium</div><h1>Pınar Hanım'la birebir yol</h1>
-    <div class="mz-soz">${m?`${m.ad} mizacına özel, adım adım`:'Mizacına özel, adım adım'}</div></div>
-  <div class="card mt"><ul class="mz-l ok">
-    <li>Mizacının tam yorumu ve ikincil mizacın${r?` (${MZ[r.e2].ad})`:''}</li>
-    <li>Zorlandığın anlar için Pınar Hanım'ın hazırladığı zikir düzenleri</li>
-    <li>Sana özel 40 günlük esmâ programı, günlük hatırlatmalarla</li>
-    <li>Pınar Hanım'ın sesiyle rehberli zikir ve niyet programları</li>
-    <li>İlişkilerde mizacın: seni yoran ve seni tamamlayan mizaçlar</li></ul></div>
-  <div class="mz-plan">${MZ_PLAN.map(p=>`<button class="mz-p ${MZS.plan===p.id?'on':''}" data-plan="${p.id}">${p.not?`<em>${p.not}</em>`:''}<b>${p.ad}</b><span>${p.fiyat}</span></button>`).join('')}</div>
+  <div class="mz-bas"><img src="avatar.jpg" alt="Pınar Özkan" class="mz-av"><div class="tag">Premium</div><h1>Mizacının tamamı</h1>
+    <div class="mz-soz">${r?`${MZ[r.e].ad} mizacına özel, adım adım`:'Mizacına özel, adım adım'}</div></div>
+  <div class="card mt"><ul class="mz-l ok">${mzFayda(r).map(x=>`<li>${x}</li>`).join('')}</ul></div>
+  <div class="mz-plan">${MZ_PLAN.map(p=>`<button class="mz-p ${MZS.plan===p.id?'on':''}" data-plan="${p.id}">${p.not?`<em>${p.not}</em>`:''}<b>${p.ad}</b><span data-fiyat="${p.id}">${p.fiyat}</span></button>`).join('')}</div>
   <button class="btn block mt" id="mz-al">Abone ol</button>
   <button class="linkbtn" id="mz-geriyukle" style="margin-top:8px">Satın alımlarımı geri yükle</button>
   <p class="foot">Ödeme Google Play hesabından alınır. Abonelik, iptal edilmediği sürece dönem sonunda kendiliğinden yenilenir; istediğin zaman Google Play › Abonelikler'den iptal edebilirsin.</p>`;
   mzEkran('mz-premium');
+  const N=window.NATIVE&&NATIVE.premium;
+  if(N)N.fiyatlar().then(f=>{for(const k in f){const e=$(`[data-fiyat="${k}"]`);if(e&&f[k])e.textContent=f[k]+(k==='yillik'?' / yıl':' / ay')}}).catch(()=>{});
 }
-async function mzAl(){const N=window.NATIVE;
-  if(!N||!N.abone){toast('Ödeme, uygulamanın Google Play sürümünde açılacak');return}
-  try{if(await N.abone(MZS.plan)){LS.set('premium',true);toast('Hoş geldin, Premium açıldı');mzSonuc(LS.get('mizac',null))}}catch(e){toast('Ödeme tamamlanamadı, tekrar dener misin?')}}
-async function mzGeriYukle(){const N=window.NATIVE;
-  if(!N||!N.geriYukle){toast('Geri yükleme, Google Play sürümünde çalışır');return}
-  try{const ok=await N.geriYukle();LS.set('premium',!!ok);toast(ok?'Premium aboneliğin geri yüklendi':'Bu hesapta etkin abonelik bulunamadı')}catch(e){toast('Geri yüklenemedi')}}
+function mzPremiumOldu(on){const once=mzPre();LS.set('premium',!!on);const r=LS.get('mizac',null);
+  if(once!==!!on)MZS.dinle.forEach(f=>{try{f(!!on)}catch(e){}});
+  if(on&&MZS.disaridan){MZS.disaridan=false;mzKapa();return}
+  if(r&&$('#mizac').classList.contains('on')&&($('#mz-sonuc').style.display!=='none'||$('#mz-premium').style.display!=='none'))mzSonuc(r)}
+window.onPremium=mzPremiumOldu;
+async function mzAl(){const N=window.NATIVE&&NATIVE.premium;
+  if(!N){toast('Ödeme, uygulamanın Google Play sürümünde açılacak');return}
+  const b=$('#mz-al');b.disabled=true;
+  try{if(await N.abone(MZS.plan)){toast('Hoş geldin, Premium açıldı');mzPremiumOldu(true)}}
+  catch(e){if(!/cancel/i.test(String(e&&(e.message||e))))toast('Ödeme tamamlanamadı, tekrar dener misin?')}
+  finally{b.disabled=false}}
+async function mzGeriYukle(){const N=window.NATIVE&&NATIVE.premium;
+  if(!N){toast('Geri yükleme, Google Play sürümünde çalışır');return}
+  try{const ok=await N.geriYukle();toast(ok?'Premium aboneliğin geri yüklendi':'Bu hesapta etkin abonelik bulunamadı');mzPremiumOldu(ok)}catch(e){toast('Geri yüklenemedi')}}
 function mzPaylas(){const r=LS.get('mizac',null);if(!r)return;const m=MZ[r.e];
   const txt=`Mizaç testinde ${m.ad} çıktım: "${m.soz}". Bana iyi gelecek esmâlar: ${m.esma.map(([i])=>nm(i)).join(', ')}. Sen hangisisin? Esmâ ve Zikir · Pınar Özkan`;
   if(window.shareText)window.shareText(txt);else if(navigator.share)navigator.share({text:txt}).catch(()=>{})}
@@ -159,10 +219,13 @@ $('#mizac').addEventListener('click',e=>{
   if(b.id==='mz-geri')return mzGeri();
   if(b.id==='mz-pay')return mzPaylas();
   if(b.dataset.prem)return mzPremium();
-  if(b.id==='mz-pgeri')return mzSonuc(LS.get('mizac',null));
+  if(b.id==='mz-pgeri'){const r=LS.get('mizac',null);if(MZS.disaridan||!r){MZS.disaridan=false;return mzKapa()}return mzSonuc(r)}
   if(b.dataset.plan){MZS.plan=b.dataset.plan;$$('.mz-p').forEach(x=>x.classList.toggle('on',x===b));return}
   if(b.id==='mz-al')return mzAl();
   if(b.id==='mz-geriyukle')return mzGeriYukle();
+  if(b.id==='mz-yonet')return NATIVE.premium.yonet();
+  if(b.id==='mz-duzen'){const r=LS.get('mizac',null);if(r){mzKapa();startZikir(mzDuzen(r),null,null)}return}
+  if(b.dataset.q){mzKapa();startZikir([JSON.parse(b.dataset.q)],null,null);return}
   if(b.classList.contains('mz-s'))return mzSec(+b.dataset.k);
   if(b.dataset.es!=null){mzKapa();startZikir([{i:+b.dataset.es,c:33}],null,null);return}
   if(b.dataset.zk){const p=PS(b.dataset.zk);if(p){mzKapa();startZikir(p.q.map(x=>({...x})),null,p.id)}}
@@ -171,3 +234,8 @@ $$('.mz-giris').forEach(c=>c.onclick=mzAc);
 $('#mz-ikler').innerHTML=$('#mz-ikler2').innerHTML=MZ_E.map(e=>mzIkon(e,40)).join('');
 mzKart();
 window.mzKart=mzKart;
+/* Uygulamanın her yerinden kullanılacak Premium kapısı (oruç takibi, özel gün rehberi vb.):
+   PREMIUM.aktif() -> true/false    PREMIUM.ac() -> abonelik ekranını açar
+   PREMIUM.dinle(f) -> durum değişince f(aktifMi)    PREMIUM.fayda('Oruç takibi') -> abonelik ekranındaki listeye ekler */
+window.PREMIUM={aktif:mzPre,ac:()=>{MZS.disaridan=true;$('#mizac').classList.add('on');mzPremium()},
+  dinle:f=>{MZS.dinle.push(f)},fayda:t=>{if(!MZ_FAYDA_EK.includes(t))MZ_FAYDA_EK.push(t)}};
