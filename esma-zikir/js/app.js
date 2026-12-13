@@ -332,10 +332,12 @@ async function scheduleNotifs(){if(!window.NATIVE)return;try{
   const RH=rm.time.split(':').map(Number),at=(k,hm)=>new Date(now.getFullYear(),now.getMonth(),now.getDate()+k,hm[0],hm[1],0);
   const act=Object.entries(LS.get('progs',{})).map(([id,v])=>({id,v,p:PROGS.find(x=>x.id===id)})).filter(x=>x.p&&!progInfo(x.v).finished&&!progInfo(x.v).expired)[0];
   for(let k=0;k<10;k++){const dk=dkey(at(k,[12,0])),i=dayIdx(dk);let n=null;
-    if(holy){const on=(window.HOLY||[]).find(e=>e.d===dk),eve=(window.HOLY||[]).find(e=>e.d===addDays(dk,1));
+    /* zilHoly (gunler.js): her mübarek günün kendi Hatırlat zili; dokunulmamışsa genel anahtar geçerli */
+    const zh=e=>window.zilHoly?zilHoly(e):holy;
+    {const on=(window.HOLY||[]).find(e=>e.d===dk&&zh(e)),eve=(window.HOLY||[]).find(e=>e.d===addDays(dk,1)&&zh(e));
       if(on)n={title:on.k==='night'?t('nTonight',{n:on[LANG]||on.tr}):(on[LANG]||on.tr),body:t('nOnB'),hm:rm.on?RH:[8,0]};
       else if(eve)n={title:t(eve.k==='night'?'nEveNight':'nEve',{n:eve[LANG]||eve.tr}),body:t('nEveB'),hm:rm.on?RH:[20,0]};
-      else if(at(k,[12,0]).getDay()===5)n={title:t('cardCuma'),body:t('nCumaB',{n:nm(i)}),hm:rm.on?RH:[8,0]};
+      else if(holy&&at(k,[12,0]).getDay()===5)n={title:t('cardCuma'),body:t('nCumaB',{n:nm(i)}),hm:rm.on?RH:[8,0]};
       if(n)n.extra={go:'zikir',i}}
     if(!n&&rm.on){if(k===0&&dayDone(dk,st,rs))continue;
       if(act){const f=progInfo(act.v),cnt=(LS.get('pcounts',{})[act.id]||act.p.steps.map(x=>x.c)).reduce((a,b)=>a+b,0);
@@ -343,8 +345,10 @@ async function scheduleNotifs(){if(!window.NATIVE)return;try{
       else if(typeof uaActive==='function'&&uaActive(dk)){const un=uaN(dk),ui=(un-1)%NAMES.length;n={title:t('uaNotif',{n:num(un)}),body:t('uaNotifB',{n:nm(ui)}),hm:RH,extra:{go:'ua'}}}
       else n={title:t('notifEsma',{n:nm(i)}),body:t('notifEsmaB',{m:mn(i)}),hm:RH,extra:{go:'zikir',i}}}
     if(!n)continue;const when=at(k,n.hm);if(when<=now)continue;list.push({id:1000+k,title:n.title,body:n.body,at:when,extra:n.extra})}
-  /* Vakit bildirimleri ayrı bir tercih; iOS 64 sınırı için 9 gün (45) + 10 günlük = en fazla 55 */
-  if(LS.get('pnotif',false)&&LOC_){for(let k=0;k<9;k++){const tm=timesFor(k);['fajr','dhuhr','asr','maghrib','isha'].forEach((p,j)=>{if(tm[p]>now)list.push({id:2000+k*10+j,title:t('pNotifTitle',{p:t(p)}),body:t('pNotifBody',{c:locName(),t:PT.fmt(tm[p],LOC_.tz,LANG)}),at:tm[p],extra:{go:'times'}})})}}
+  /* Zil açık nafile oruç günleri: önceki akşam, sahur ve iftar (gunler.js) */
+  if(window.gunNotifs)gunNotifs(list,now);
+  /* Vakit bildirimleri ayrı bir tercih; iOS 64 sınırı: toplam en fazla 60, yer kalmazsa en uzak günlerin vakitleri düşer */
+  if(LS.get('pnotif',false)&&LOC_){for(let k=0;k<9;k++){const tm=timesFor(k);['fajr','dhuhr','asr','maghrib','isha'].forEach((p,j)=>{if(tm[p]>now&&list.length<60)list.push({id:2000+k*10+j,title:t('pNotifTitle',{p:t(p)}),body:t('pNotifBody',{c:locName(),t:PT.fmt(tm[p],LOC_.tz,LANG)}),at:tm[p],extra:{go:'times'}})})}}
   await NATIVE.notif.replace(list)}catch(e){console.warn(e)}}
 window.onNotificationTap=function(x){if(!x)return;if(x.go==='ua'&&typeof uaOpen==='function'){show('today');uaOpen();return}if(x.go==='zikir'&&x.i!=null){startZikir([{i:x.i,c:99}],null)}else if(x.go==='prog'&&x.p){const p=PROGS.find(q=>q.id===x.p);if(p){const c=LS.get('pcounts',{})[p.id]||p.steps.map(q=>q.c);startZikir(p.steps.map((q,k)=>({p:p.id,j:k,c:c[k]})),p.id)}}else if(x.go)show(x.go)};
 

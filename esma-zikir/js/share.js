@@ -50,7 +50,8 @@ async function drawCard(kind,o={}){
     const im=await loadImg(kind==='cuma'?'kapi.jpg':'semazen.jpg');if(im)circleImg(ctx,im,CW/2,560,280,false);
     ctx.fillStyle=GOLD2;const tt=fitText(ctx,title,`600 {s}px ${rtl?'Amiri':'"Cormorant Garamond"'}`,96,900,2,56);ctx.font=`600 ${tt.s}px ${rtl?'Amiri':'"Cormorant Garamond"'}`;
     y=930;tt.lines.forEach(l=>{y+=tt.s*1.15;ctx.fillText(l,CW/2,y)});
-    if(o.date){ctx.fillStyle=GOLD;ctx.font=`400 38px ${sans}`;y+=80;ctx.fillText(o.date,CW/2,y)}y+=90;
+    if(o.date){ctx.fillStyle=GOLD;ctx.font=`400 38px ${sans}`;y+=80;ctx.fillText(o.date,CW/2,y)}
+    if(o.note){ctx.fillStyle=IVORY;ctx.font=`italic 500 50px ${serif}`;y+=86;ctx.fillText(o.note,CW/2,y)}y+=90;
   }
   // söz bloğunu kalan alanda dikeyde ortala
   if(z){const q0=fitText(ctx,'“'+(z[LANG]||z.tr)+'”',`500 {s}px ${serif}`,60,840,Math.max(2,Math.floor((CH-390-y)/80)-2),34);
