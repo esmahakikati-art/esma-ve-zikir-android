@@ -184,8 +184,8 @@ function mzPremium(){
   const r=LS.get('mizac',null);MZS.plan=MZS.plan||MZ_PLAN[0].id;
   $('#mz-premium').innerHTML=`
   <button class="linkbtn" id="mz-pgeri" style="margin:4px 0 0"><span class="chev">‹</span><span>Sonucuma dön</span></button>
-  <div class="mz-bas"><img src="avatar.jpg" alt="Pınar Özkan" class="mz-av"><div class="tag">Premium</div><h1>Mizacının tamamı</h1>
-    <div class="mz-soz">${r?`${MZ[r.e].ad} mizacına özel, adım adım`:'Mizacına özel, adım adım'}</div></div>
+  <div class="mz-bas"><img src="avatar.jpg" alt="Pınar Özkan" class="mz-av"><div class="tag">Premium</div><h1>${MZS.disaridan?"Tüm Premium içerikler":"Mizacının tamamı"}</h1>
+    <div class="mz-soz">${MZS.disaridan?'Pınar Hanım\'la adım adım':r?`${MZ[r.e].ad} mizacına özel, adım adım`:'Mizacına özel, adım adım'}</div></div>
   <div class="card mt"><ul class="mz-l ok">${mzFayda(r).map(x=>`<li>${x}</li>`).join('')}</ul></div>
   <div class="mz-plan">${MZ_PLAN.map(p=>`<button class="mz-p ${MZS.plan===p.id?'on':''}" data-plan="${p.id}">${p.not?`<em>${p.not}</em>`:''}<b>${p.ad}</b><span data-fiyat="${p.id}">${p.fiyat}</span></button>`).join('')}</div>
   <button class="btn block mt" id="mz-al">${MZ_DENEME?`${MZ_DENEME} gün ücretsiz başla`:'Abone ol'}</button>
