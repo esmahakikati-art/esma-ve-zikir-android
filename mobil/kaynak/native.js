@@ -159,6 +159,7 @@
       if (isOn('#agac')) return press('#agac-close');                // zeytin ağacı görünümü
       if (isOn('#mizac')) {                                          // mizaç testi: soruda geri, değilse kapat
         if (visible('#mz-test')) return press('#mz-geri');
+        if (visible('#mz-premium')) return press('#mz-pgeri');
         return press('#mz-kapa');
       }
       if (isOn('#onb')) {                                             // ilk tanıtım: bir önceki adım
